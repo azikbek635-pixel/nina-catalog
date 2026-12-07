@@ -70,6 +70,7 @@ h2{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.03em;margin:0
 .vstrip i{flex:1;max-width:46px;aspect-ratio:1;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg2)}
 .vstrip i img{width:100%;height:100%;object-fit:cover;display:block}
 .vstrip i.vmore{display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:var(--soft)}
+.rail .card .vstrip{display:none}
 .wide{display:block;margin:26px auto 0;background:var(--ink);color:var(--bg);border-radius:99px;padding:16px 34px;font-weight:700;transition:transform .15s}.wide:active{transform:scale(.97)}
 .about{background:var(--bg2);border-radius:28px;padding:26px;margin-top:40px}.about b{font-size:18px;letter-spacing:-.02em}.about p{margin:8px 0 0;color:var(--soft);max-width:560px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -283,7 +284,7 @@ nav svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-wi
 .pbar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#shfav.on svg{fill:var(--ac);stroke:var(--ac)}
 .pg{max-width:1180px;margin:auto;padding:0 16px 20px;display:grid;gap:16px}
 .gm{position:relative;border-radius:22px;overflow:hidden;background:var(--bg2)}
-#gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/4;max-height:76vh}#gal::-webkit-scrollbar{display:none}
+#gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:var(--ar,3/4);max-height:76vh}#gal::-webkit-scrollbar{display:none}
 .gs{flex:none;width:100%;height:100%;scroll-snap-align:center;position:relative;display:grid;place-items:center;cursor:zoom-in}
 .gs img{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .4s}.gs img.in{opacity:1}
 .gi{font-style:normal;color:#fff;font-weight:800;font-size:44px}
@@ -301,7 +302,7 @@ nav svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-wi
 #shspec .sr>span{flex:1}
 #shspec .sr i{display:inline-block;font-style:normal;background:var(--bg2);border-radius:99px;padding:4px 11px;margin:0 6px 6px 0;font-size:13px}
 #sh.on .pi>:nth-child(6){animation-delay:.22s}
-#shsim{max-width:1180px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}#shsim .rail{margin:0 -16px;padding:0 16px 4px}
+#shsim{max-width:1180px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}#shsim .rail{margin:0 -16px;padding:0 16px 4px}
 @media(min-width:900px){
  .pg{grid-template-columns:84px minmax(0,1fr) minmax(0,1fr);gap:22px;padding:8px 32px 30px;align-items:start}.pg.nt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .pbar{padding-left:32px;padding-right:32px}.th{display:flex;flex-direction:column;gap:10px}
@@ -399,13 +400,13 @@ body.introing .app *,body.introing nav *{animation-play-state:paused!important}
 <style>
 /* v2: карточка товара — фото целиком, без кнопок ‹ ›, нормальный зум */
 .nv,.pos{display:none!important}
-@media(max-width:899px){#gal{aspect-ratio:auto;max-height:none;min-height:300px;height:min(54vh,120vw);height:min(54dvh,120vw)}.gm{border-radius:18px}
+@media(max-width:899px){#gal{aspect-ratio:var(--ar,.75);height:auto;min-height:230px;max-height:72vh;max-height:72dvh}.gm{border-radius:18px}
 .th{display:flex;flex-direction:row;order:2;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.th::-webkit-scrollbar{display:none}
 .th button{flex:none;width:56px;height:72px;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--bg2);opacity:.8;transition:transform .2s,opacity .2s}.th button.on{border-color:var(--ink);opacity:1;transform:scale(1.05)}.th img{width:100%;height:100%;object-fit:cover}
 .gm{order:1}.pi{order:3}.gct{display:none}
 .gdots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:5px;justify-content:center;pointer-events:none}.gdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);transition:width .25s,background .25s}.gdots i.on{width:18px;border-radius:4px;background:#fff}}
 .gdots{display:none}@media(max-width:899px){.gdots{display:flex}}
-.gs::before{content:'';position:absolute;top:-24px;left:-24px;right:-24px;bottom:-24px;background:var(--bg) center/cover;filter:blur(24px) saturate(1.1);opacity:.85}.gs img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
+.gs::before{content:'';position:absolute;inset:0;background:var(--bg2)}.gs img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
 #shfav,#shshare{display:none}
 .nocq #nbn{display:none!important}
 .soon{min-height:60vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:30px 8px}
@@ -756,7 +757,7 @@ function imgsOf(p){const a=[];if(p.image_url)a.push(p.image_url);(p.images||[]).
 function fillSheet(code){
   const p=byCode.get(code);if(!p)return;curCode=code;const im=imgsOf(p);gn=im.length;gi=0;
   const g=$('gal');g.scrollLeft=0;
-  g.innerHTML=im.length?im.map((u,i)=>`<div class="gs" data-i="${i}" style="--bg:url('${esc(u)}')"><img alt="" src="${esc(u)}" ${i?'loading="lazy"':''} onload="this.classList.add('in')"></div>`).join(''):`<div class="gs" style="${grad(p)};cursor:default"><i class="gi">${esc(p.code)}</i></div>`;
+  g.innerHTML=im.length?im.map((u,i)=>`<div class="gs" data-i="${i}" style="--bg:url('${esc(u)}')"><img alt="" src="${esc(u)}" ${i?'loading="lazy"':''} onload="this.classList.add('in');galAr()"></div>`).join(''):`<div class="gs" style="${grad(p)};cursor:default"><i class="gi">${esc(p.code)}</i></div>`;
   $('thumbs').innerHTML=im.length>1?im.map((u,i)=>`<button class="${i?'':'on'}" data-th="${i}"><img alt="" src="${esc(u)}"></button>`).join(''):'';
   $('pg').classList.toggle('nt',im.length<2);
   document.querySelectorAll('.gar').forEach(b=>b.style.display=im.length>1?'':'none');
@@ -773,7 +774,8 @@ function fillSheet(code){
   let sim=prods.filter(x=>x.category_id===p.category_id&&x.code!==code).slice(0,12);if(sim.length<4){const seen=new Set(sim.map(x=>x.code));sim=sim.concat(prods.filter(x=>x.code!==code&&!seen.has(x.code)).slice(0,12-sim.length))}
   $('shsim').innerHTML=sim.length?`<div class="sech" style="margin:10px 0 12px"><h2 style="font-size:20px">${T('similar')}</h2></div><div class="rail">${sim.map((x,k)=>card(x,k)).join('')}</div>`:'';
 }
-function galMark(){$('gdots').innerHTML=gn>1?Array.from({length:gn},(_,i)=>`<i class="${i===gi?'on':''}"></i>`).join(''):'';setTimeout(()=>{const ab=document.querySelector('#thumbs button.on'),t=$('thumbs');if(ab&&t.scrollWidth>t.clientWidth)t.scrollTo({left:ab.offsetLeft-t.clientWidth/2+ab.offsetWidth/2,behavior:'smooth'})},0);$('gct').textContent=gn>1?('№ '+curCode+'-'+(gi+1)):'';$('gct').style.display=gn>1?'':'none';document.querySelectorAll('#thumbs button').forEach((b,i)=>b.classList.toggle('on',i===gi))}
+function galAr(){const g=$('gal');if(!g)return;const sl=g.children[0],im=sl?sl.querySelector('img'):null;let r=(im&&im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:0;if(!r)r=.75;r=Math.max(.62,Math.min(1.3,r));g.style.setProperty('--ar',String(r))}
+function galMark(){galAr();$('gdots').innerHTML=gn>1?Array.from({length:gn},(_,i)=>`<i class="${i===gi?'on':''}"></i>`).join(''):'';setTimeout(()=>{const ab=document.querySelector('#thumbs button.on'),t=$('thumbs');if(ab&&t.scrollWidth>t.clientWidth)t.scrollTo({left:ab.offsetLeft-t.clientWidth/2+ab.offsetWidth/2,behavior:'smooth'})},0);$('gct').textContent=gn>1?('№ '+curCode+'-'+(gi+1)):'';$('gct').style.display=gn>1?'':'none';document.querySelectorAll('#thumbs button').forEach((b,i)=>b.classList.toggle('on',i===gi))}
 function galTo(i){const g=$('gal');g.scrollTo({left:i*g.clientWidth,behavior:'smooth'})}
 function galGo(d){galTo(Math.max(0,Math.min(gn-1,gi+d)))}
 $('gal').addEventListener('scroll',()=>{const g=$('gal'),i=Math.round(g.scrollLeft/(g.clientWidth||1));if(i!==gi){gi=i;galMark()}},{passive:true});
