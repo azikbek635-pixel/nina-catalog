@@ -64,6 +64,12 @@ h2{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.03em;margin:0
 .hb svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2}.hb.on svg{fill:var(--ac);stroke:var(--ac)}.hb:active{transform:scale(.8)}
 .cm{padding:10px 4px 0}.cm b{display:block;font-weight:700;font-size:15px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .cm span{display:block;color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcount{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;background:rgba(22,17,15,.72);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.vcount svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2}
+.vstrip{display:flex;gap:5px;margin-top:7px}
+.vstrip i{flex:1;max-width:46px;aspect-ratio:1;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg2)}
+.vstrip i img{width:100%;height:100%;object-fit:cover;display:block}
+.vstrip i.vmore{display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:var(--soft)}
 .wide{display:block;margin:26px auto 0;background:var(--ink);color:var(--bg);border-radius:99px;padding:16px 34px;font-weight:700;transition:transform .15s}.wide:active{transform:scale(.97)}
 .about{background:var(--bg2);border-radius:28px;padding:26px;margin-top:40px}.about b{font-size:18px;letter-spacing:-.02em}.about p{margin:8px 0 0;color:var(--soft);max-width:560px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -597,20 +603,20 @@ const LS={get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?
 const L={
 ru:{miss:'Не найдены',srt_new:'Новые',srt_code:'По коду',sel_t:'Подборка',model:'модель',share_sel:'Поделиться подборкой',a2h_t:'На главный экран',a2h_p:'Добавьте каталог на главный экран телефона, чтобы открывать его одним касанием.',a2h_b:'Добавить',hero_b:'Новая коллекция',hero_t:'Коллекции Nina',hero_p:'Женская одежда оптом и на экспорт',hero_cta:'Смотреть каталог',
  search:'Поиск по коду или названию',cats:'Коллекции',new:'Новинки',allm:'Все модели',all_link:'Все',all_cta:'Смотреть весь каталог',random:'Случайная модель',recent:'Вы смотрели',
- about_short:'Производитель женской одежды. Работаем с 1996 года — оптом, для внутреннего рынка и на экспорт.',
+ about_short:'Женская одежда, в которой продумана каждая деталь. Элегантно, удобно и качественно.',
  saved:'Избранное',t_home:'Главная',t_cat:'Каталог',t_fav:'Избранное',t_about:'О нас',all:'Все',found:'Найдено',
  nf:'Ничего не найдено',nfh:'Проверьте код или попробуйте другое слово',nofav:'Пока пусто',nofavh:'Нажмите на сердечко у понравившейся модели',
  err:'Не удалось загрузить каталог',retry:'Повторить',about_t:'О компании',
- about_long:'Nina — производитель женской одежды с собственным производством. Мы работаем с 1996 года и поставляем коллекции оптом как на внутренний рынок, так и на экспорт.',
+ about_long:'Nina — производитель женской одежды с собственным производством. Мы создаём коллекции с вниманием к деталям и поставляем их оптом на внутренний рынок и на экспорт.',
  f1:'год основания',f2:'моделей в каталоге',f3v:'Опт и экспорт',f3:'Внутренний рынок и зарубежные партнёры',
  share:'Поделиться',copied:'Ссылка скопирована',similar:'Похожие модели',newb:'Новинка',uncat:'Без категории',fav_on:'Добавлено в избранное',fav_off:'Удалено из избранного',soon_t:'Скоро',soon_p:'Мы готовим для вас что-то новое. Здесь скоро появится раздел о Nina.',soon_b:'Поделиться каталогом',like:'В избранное',liked:'В избранном',sound:'Звук'},
 uz:{hero_b:'Yangi kolleksiya',hero_t:'Nina kolleksiyalari',hero_p:'Ayollar kiyimi ulgurji va eksport uchun',hero_cta:'Katalogni ko‘rish',
  search:'Kod yoki nom bo‘yicha qidirish',cats:'Kolleksiyalar',new:'Yangi modellar',allm:'Barcha modellar',all_link:'Hammasi',all_cta:'Butun katalogni ko‘rish',random:'Tasodifiy model',recent:'Siz ko‘rgansiz',
- about_short:'Ayollar kiyimi ishlab chiqaruvchisi. 1996-yildan beri ulgurji, ichki bozor va eksport uchun ishlaymiz.',
+ about_short:'Har bir tafsiloti o‘ylab ishlangan ayollar kiyimi. Nafis, qulay va sifatli.',
  saved:'Sevimlilar',t_home:'Bosh sahifa',t_cat:'Katalog',t_fav:'Sevimlilar',t_about:'Biz haqimizda',all:'Hammasi',found:'Topildi',
  nf:'Hech narsa topilmadi',nfh:'Kodni tekshiring yoki boshqa so‘z kiriting',nofav:'Hozircha bo‘sh',nofavh:'Yoqqan modelingizdagi yurakchani bosing',
  err:'Katalogni yuklab bo‘lmadi',retry:'Qayta urinish',about_t:'Kompaniya haqida',
- about_long:'Nina — o‘z ishlab chiqarishiga ega ayollar kiyimi ishlab chiqaruvchisi. Biz 1996-yildan beri kolleksiyalarni ichki bozorga ham, eksportga ham ulgurji yetkazib beramiz.',
+ about_long:'Nina — o‘z ishlab chiqarishiga ega ayollar kiyimi ishlab chiqaruvchisi. Kolleksiyalarni tafsilotlarga ahamiyat berib yaratamiz va ichki bozor hamda eksportga ulgurji yetkazamiz.',
  f1:'tashkil topgan yil',f2:'ta model katalogda',f3v:'Ulgurji va eksport',f3:'Ichki bozor va xorijiy hamkorlar',
  share:'Ulashish',copied:'Havola nusxalandi',similar:'O‘xshash modellar',newb:'Yangi',uncat:'Kategoriyasiz',fav_on:'Sevimlilarga qo‘shildi',fav_off:'Sevimlilardan olib tashlandi',soon_t:'Tez kunda',soon_p:'Siz uchun yangi narsa tayyorlayapmiz. Tez orada bu yerda Nina haqida bo‘lim paydo bo‘ladi.',soon_b:'Katalogni ulashish',like:'Sevimlilarga',liked:'Sevimlilarda',sound:'Tovush'}};
 let lang='ru';
@@ -647,7 +653,7 @@ function setData(c,p,b){banners=b||[];
 
 /* ---------- render helpers ---------- */
 const heart='<svg viewBox="0 0 24 24"><path d="M12 20.5C5 16 2.5 12.5 2.5 9A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 21.5 9c0 3.5-2.5 7-9.5 11.5z"/></svg>';
-function card(p,i){return `<button class="card" data-c="${esc(p.code)}" style="--i:${i%10}"><div class="ph" style="${grad(p)}"><i>${esc(p.code)}</i>${p.image_url?`<img loading="lazy" decoding="async" alt="" src="${esc(p.thumb_url||p.image_url)}" onload="this.classList.add('in')" onerror="this.remove()">`:''}${p.is_new?`<em class="nb">${T('newb')}</em>`:''}<span class="hb ${favs.has(p.code)?'on':''}" data-f="${esc(p.code)}">${heart}</span></div><div class="cm"><b>№ ${esc(p.code)}</b><span>${esc(nm(p))}</span></div></button>`}
+function card(p,i){const _im=imgsOf(p),_n=_im.length;const _badge=_n>1?`<span class="vcount"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" rx="2"></rect><path d="M8 21h10a3 3 0 0 0 3-3V8"></path></svg>${_n}</span>`:'';const _strip=_n>1?`<div class="vstrip">${_im.slice(0,3).map(u=>`<i><img loading="lazy" alt="" src="${esc(u)}"></i>`).join('')}${_n>3?`<i class="vmore">+${_n-3}</i>`:''}</div>`:'';return `<button class="card" data-c="${esc(p.code)}" style="--i:${i%10}"><div class="ph" style="${grad(p)}"><i>${esc(p.code)}</i>${p.image_url?`<img loading="lazy" decoding="async" alt="" src="${esc(p.thumb_url||p.image_url)}" onload="this.classList.add('in')" onerror="this.remove()">`:''}${p.is_new?`<em class="nb">${T('newb')}</em>`:''}${_badge}<span class="hb ${favs.has(p.code)?'on':''}" data-f="${esc(p.code)}">${heart}</span></div>${_strip}<div class="cm"><b>№ ${esc(p.code)}</b><span>${esc(nm(p))}</span></div></button>`}
 function paint(el,list){el._l=list;el._n=0;el.innerHTML='';more(el)}
 function more(el){const s=el._n,e=Math.min(s+24,el._l.length);if(s>=e)return;el.insertAdjacentHTML('beforeend',el._l.slice(s,e).map((p,i)=>card(p,i)).join(''));el._n=e}
 function chips(el,sel){
@@ -767,7 +773,7 @@ function fillSheet(code){
   let sim=prods.filter(x=>x.category_id===p.category_id&&x.code!==code).slice(0,12);if(sim.length<4){const seen=new Set(sim.map(x=>x.code));sim=sim.concat(prods.filter(x=>x.code!==code&&!seen.has(x.code)).slice(0,12-sim.length))}
   $('shsim').innerHTML=sim.length?`<div class="sech" style="margin:10px 0 12px"><h2 style="font-size:20px">${T('similar')}</h2></div><div class="rail">${sim.map((x,k)=>card(x,k)).join('')}</div>`:'';
 }
-function galMark(){$('gdots').innerHTML=gn>1?Array.from({length:gn},(_,i)=>`<i class="${i===gi?'on':''}"></i>`).join(''):'';setTimeout(()=>{const ab=document.querySelector('#thumbs button.on'),t=$('thumbs');if(ab&&t.scrollWidth>t.clientWidth)t.scrollTo({left:ab.offsetLeft-t.clientWidth/2+ab.offsetWidth/2,behavior:'smooth'})},0);$('gct').textContent=gn>1?`${gi+1} / ${gn}`:'';$('gct').style.display=gn>1?'':'none';document.querySelectorAll('#thumbs button').forEach((b,i)=>b.classList.toggle('on',i===gi))}
+function galMark(){$('gdots').innerHTML=gn>1?Array.from({length:gn},(_,i)=>`<i class="${i===gi?'on':''}"></i>`).join(''):'';setTimeout(()=>{const ab=document.querySelector('#thumbs button.on'),t=$('thumbs');if(ab&&t.scrollWidth>t.clientWidth)t.scrollTo({left:ab.offsetLeft-t.clientWidth/2+ab.offsetWidth/2,behavior:'smooth'})},0);$('gct').textContent=gn>1?('№ '+curCode+'-'+(gi+1)):'';$('gct').style.display=gn>1?'':'none';document.querySelectorAll('#thumbs button').forEach((b,i)=>b.classList.toggle('on',i===gi))}
 function galTo(i){const g=$('gal');g.scrollTo({left:i*g.clientWidth,behavior:'smooth'})}
 function galGo(d){galTo(Math.max(0,Math.min(gn-1,gi+d)))}
 $('gal').addEventListener('scroll',()=>{const g=$('gal'),i=Math.round(g.scrollLeft/(g.clientWidth||1));if(i!==gi){gi=i;galMark()}},{passive:true});
@@ -925,6 +931,10 @@ function trk(type,code,q,n){
       p_tg_id:u&&u.id?u.id:null,p_tg_name:u?([u.first_name,u.last_name].filter(Boolean).join(' ')||null):null,p_tg_user:u&&u.username?u.username:null,p_sid:SID}).then(function(){},function(){});
   }catch(e){}
 }
+/* xatoliklarni egasiga bildirish (qorovul uchun): soxta/shovqinli xatolar filtrlangan, bir sahifadan maks. 5 ta */
+(function(){var n=0;function rep(m,s,st){try{if(/Script error|ResizeObserver|Failed to fetch|NetworkError|Load failed|AbortError/i.test(String(m)))return;if(++n>5)return;SB.rpc('log_error',{p_app:'catalog',p_msg:String(m||'').slice(0,300),p_src:String(s||'').slice(0,200),p_stack:String(st||'').slice(0,1500),p_ua:navigator.userAgent.slice(0,200),p_sid:SID,p_url:(location.pathname+location.search).slice(0,120)}).then(function(){},function(){})}catch(e){}}
+window.addEventListener('error',function(e){if(e.target&&e.target!==window)return;rep(e.message,(e.filename||'')+':'+e.lineno,e.error&&e.error.stack)});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;rep(r&&r.message||r,'promise',r&&r.stack)})})();
 function deepCode(){try{const sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param;if(sp)return sp.replace(/^code[_-]?/,'')}catch(e){}try{const q=new URLSearchParams(location.search);return q.get('code')||q.get('startapp')}catch(e){return null}}
 function showError(){hideSplash();document.querySelector('main').innerHTML=`<div class="empty" style="margin-top:80px"><b>${T('err')}</b><button class="chip on" style="margin-top:14px" onclick="location.reload()">${T('retry')}</button></div>`}
 (async()=>{
