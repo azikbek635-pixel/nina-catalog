@@ -702,7 +702,7 @@ let bi=0,bt=null;
 function renderBanners(){
   const on=banners.length>0;$('nbn').classList.toggle('nb-off',on);$('bn').classList.toggle('hide',!on);$('hero').classList.toggle('hide',on);if(!on)return;
   $('bnTr').innerHTML=banners.map((b,i)=>{const t=b.title_ru||'';
-    return `<div class="sl" data-bc="${esc(b.link_code||'')}"><picture>${b.image_mobile_url?`<source media="(max-width:759px)" srcset="${esc(b.image_mobile_url)}">`:''}<img alt="" src="${esc(b.image_url)}" ${i?'loading="lazy"':''} draggable="false"></picture>${t?`<div class="tt">${esc(t)}</div>`:''}</div>`}).join('');
+    return `<div class="sl" data-bid="${esc(b.id||'')}" data-bc="${esc(b.link_code||'')}"><picture>${b.image_mobile_url?`<source media="(max-width:759px)" srcset="${esc(b.image_mobile_url)}">`:''}<img alt="" src="${esc(b.image_url)}" ${i?'loading="lazy"':''} draggable="false"></picture>${t?`<div class="tt">${esc(t)}</div>`:''}</div>`}).join('');
   $('bnDots').innerHTML=banners.length>1?banners.map((_,i)=>`<i class="${i===bi?'on':''}"></i>`).join(''):'';
   document.querySelectorAll('.ar.l,.ar.r').forEach(a=>{if(a.closest('#bn'))a.style.visibility=banners.length>1?'':'hidden'});
   bnShow();bnTimer();
@@ -994,6 +994,80 @@ function showError(){hideSplash();document.querySelector('main').innerHTML=`<div
   bn.addEventListener('pointerleave',function(){bn.style.setProperty('--px',0);bn.style.setProperty('--py',0)});
   go(0);
 }catch(e){}})();
+/* ---------- chuqur tahlil: dwell, session, galereya, banner, kategoriya ----------
+   Mavjud mantiqqa tegmaydi: fillSheet/closeSheet faqat "o'raladi",
+   qolgani o'z listenerlari. Xato bo'lsa ham UI hech qachon to'xtamaydi. */
+(function(){
+  try{
+    var MIN_DWELL=2, MIN_SESS=3;
+    var pCode=null,pAcc=0,pT0=0,gMax=0;
+    var sAcc=0,sT0=Date.now();
+    function nowMs(){return Date.now()}
+    function vis(){return !document.hidden}
+
+    function sendDwell(){
+      if(pT0){pAcc+=nowMs()-pT0;pT0=0}
+      var sec=Math.round(pAcc/1000);pAcc=0;
+      if(pCode&&sec>=MIN_DWELL)trk('dwell',pCode,null,sec);
+    }
+    function pEnd(){
+      if(pCode===null)return;
+      sendDwell();
+      if(gMax>=1)trk('gallery',pCode,null,gMax+1);
+      pCode=null;gMax=0;
+    }
+    function pBegin(code){
+      pEnd();
+      if(!code)return;
+      pCode=code;pAcc=0;gMax=0;pT0=vis()?nowMs():0;
+    }
+    function sFlush(){
+      if(sT0){sAcc+=nowMs()-sT0;sT0=0}
+      var sec=Math.round(sAcc/1000);sAcc=0;
+      if(sec>=MIN_SESS)trk('session',null,null,sec);
+    }
+
+    var _fill=fillSheet;
+    fillSheet=function(code){var r=_fill.apply(this,arguments);try{pBegin(code)}catch(e){}return r};
+    var _close=closeSheet;
+    closeSheet=function(){try{pEnd()}catch(e){}return _close.apply(this,arguments)};
+
+    var gal=document.getElementById('gal');
+    if(gal)gal.addEventListener('scroll',function(){
+      var i=Math.round(gal.scrollLeft/(gal.clientWidth||1));
+      if(i>gMax)gMax=i;
+    },{passive:true});
+
+    document.addEventListener('click',function(e){
+      try{
+        var sl=e.target.closest&&e.target.closest('.sl');
+        if(sl){
+          var bn=document.getElementById('bn');
+          if(bn&&bn._sw&&Date.now()-bn._sw<400)return;
+          if(sl.dataset.bid)trk('banner','b:'+sl.dataset.bid);
+          return;
+        }
+        var k=e.target.closest&&e.target.closest('[data-k]');
+        if(k){trk('cat','c:'+k.dataset.k);return}
+        var g2=e.target.closest&&e.target.closest('[data-g]');
+        if(g2){trk('cat','c:'+g2.dataset.g);return}
+      }catch(err){}
+    });
+
+    document.addEventListener('visibilitychange',function(){
+      try{
+        if(document.hidden){
+          if(pCode!==null)sendDwell();
+          sFlush();
+        }else{
+          sT0=nowMs();
+          if(pCode!==null&&!pT0)pT0=nowMs();
+        }
+      }catch(e){}
+    });
+    window.addEventListener('pagehide',function(){try{pEnd();sFlush()}catch(e){}});
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
